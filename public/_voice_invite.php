@@ -2,8 +2,9 @@
 declare(strict_types=1);
 ini_set("display_errors","0");
 ini_set("log_errors","1");
-const ENTRY_CONFIG='/var/lib/kurenai/voice-entry.json';
-const ENTRY_RATE='/var/lib/kurenai/voice-entry-rate.sqlite';
+function entryDataPath(string $name): string {
+    return (getenv('VOICE_DATA_DIR') ?: '/var/lib/kurenai').'/'.$name;
+}
 const ENTRY_COOKIE='__Host-voice-entry';
 const ENTRY_CSRF='__Host-voice-entry-csrf';
 header('Cache-Control: no-store');
@@ -25,8 +26,9 @@ function entryCookie(string $name,string $value,int $exp):void{
 }
 function entryTry(string $code,string $hash):int{
     // A global limit is intentional: the proxy address is not a reliable client IP.
-    $db=new PDO('sqlite:'.ENTRY_RATE,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+    $db=new PDO('sqlite:'.entryDataPath('voice-entry-rate.sqlite'),null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
     $db->exec('PRAGMA busy_timeout=5000');
+    $db->exec('CREATE TABLE IF NOT EXISTS entry_attempts(ts INTEGER NOT NULL)');
     $db->exec('BEGIN IMMEDIATE');
     try{
         $now=time();$q=$db->prepare('DELETE FROM entry_attempts WHERE ts<=?');$q->execute([$now-600]);
@@ -37,7 +39,7 @@ function entryTry(string $code,string $hash):int{
     }catch(Throwable $e){$db->exec('ROLLBACK');throw $e;}
 }
 try{
-    $raw=@file_get_contents(ENTRY_CONFIG);
+    $raw=@file_get_contents(entryDataPath('voice-entry.json'));
     $cfg=json_decode($raw,true,512,JSON_THROW_ON_ERROR);
     $key=hex2bin($cfg['key']);$hash=$cfg['hash'];
     if($key===false||strlen($key)!==32||!is_string($hash))throw new RuntimeException('Configuration unavailable');

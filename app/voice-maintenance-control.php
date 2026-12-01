@@ -4,7 +4,7 @@ declare(strict_types=1);
 function vmDb(): PDO {
     $old=umask(0077);
     try {
-        $db=new PDO('sqlite:/var/lib/kurenai/maintenance-control.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+        $db=new PDO('sqlite:'.(getenv('VOICE_DATA_DIR') ?: '/var/lib/kurenai').'/maintenance-control.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
         $db->exec('PRAGMA busy_timeout=3000');
         return $db;
     } finally { umask($old); }

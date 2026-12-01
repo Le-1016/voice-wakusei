@@ -9,6 +9,9 @@ function vrSchema(PDO $db): void {
         if(!in_array('entry_closed',$cols,true)){
             $db->exec('ALTER TABLE rooms ADD COLUMN entry_closed INTEGER NOT NULL DEFAULT 0 CHECK(entry_closed IN (0,1))');
         }
+        if (!in_array('join_password_hash', $cols, true)) {
+            $db->exec('ALTER TABLE rooms ADD COLUMN join_password_hash TEXT');
+        }
         $db->exec("CREATE TABLE IF NOT EXISTS room_restrictions (
             room_id INTEGER NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
             uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

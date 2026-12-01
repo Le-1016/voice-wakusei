@@ -1,13 +1,15 @@
 <?php
 declare(strict_types=1);
 // First-party security identifier only. Never used as authentication.
-const VE_KEY='/var/lib/kurenai/voice-evidence.key';
+function veKeyPath(): string {
+    return (getenv('VOICE_DATA_DIR') ?: '/var/lib/kurenai').'/voice-evidence.key';
+}
 const VE_COOKIE='voice_device';
 function veKey(): string {
     static $key=null;
     if($key!==null)return $key;
-    if(is_link(VE_KEY)||!is_file(VE_KEY)||(fileperms(VE_KEY)&0077)!==0)throw new RuntimeException('Evidence key unavailable');
-    $k=file_get_contents(VE_KEY);
+    if(is_link(veKeyPath())||!is_file(veKeyPath())||(fileperms(veKeyPath())&0077)!==0)throw new RuntimeException('Evidence key unavailable');
+    $k=file_get_contents(veKeyPath());
     if($k===false||strlen($k)!==32)throw new RuntimeException('Invalid evidence key');
     return $key=$k;
 }
@@ -45,11 +47,11 @@ function veInit(PDO $db): void {
     CREATE INDEX IF NOT EXISTS ve_evidence_target ON ve_evidence(target_uid,created);
     CREATE INDEX IF NOT EXISTS ve_evidence_created ON ve_evidence(created);
     CREATE TABLE IF NOT EXISTS ve_audit(id INTEGER PRIMARY KEY AUTOINCREMENT,ts INTEGER NOT NULL,admin_uid INTEGER NOT NULL,action TEXT NOT NULL,subject TEXT NOT NULL);");
-    if(!file_exists(VE_KEY)){
+    if(!file_exists(veKeyPath())){
         $n=(int)$db->query('SELECT (SELECT count(*) FROM ve_evidence)+(SELECT count(*) FROM ve_devices)+(SELECT count(*) FROM ve_posts)+(SELECT count(*) FROM ve_observations)')->fetchColumn();
         if($n!==0)throw new RuntimeException('Existing records require original key; will not generate replacement');
         $mask=umask(0077);
-        try{$f=fopen(VE_KEY,'xb');if(!$f)throw new RuntimeException('Key creation failed');try{if(fwrite($f,random_bytes(32))!==32||!fflush($f))throw new RuntimeException('Key write failed');}finally{fclose($f);}}finally{umask($mask);}
+        try{$f=fopen(veKeyPath(),'xb');if(!$f)throw new RuntimeException('Key creation failed');try{if(fwrite($f,random_bytes(32))!==32||!fflush($f))throw new RuntimeException('Key write failed');}finally{fclose($f);}}finally{umask($mask);}
     }
     $test=veSeal(['test'=>'ok']);if(veOpen($test)!==['test'=>'ok'])throw new RuntimeException('Crypto self-test failed');
 }

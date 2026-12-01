@@ -1,9 +1,11 @@
 <?php
 declare(strict_types=1);
-const VA_DB='/var/lib/kurenai/anti-abuse.sqlite';
+function vaPath(): string {
+    return (getenv('VOICE_DATA_DIR') ?: '/var/lib/kurenai').'/anti-abuse.sqlite';
+}
 function vaOpen(): PDO {
-    if(!is_file(VA_DB)||is_link(VA_DB))throw new RuntimeException('Anti-abuse DB unavailable');
-    $a=new PDO('sqlite:'.VA_DB,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+    if(!is_file(vaPath())||is_link(vaPath()))throw new RuntimeException('Anti-abuse DB unavailable');
+    $a=new PDO('sqlite:'.vaPath(),null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
     $a->exec('PRAGMA busy_timeout=1500');
     return $a;
 }
@@ -11,13 +13,16 @@ function vaInit(PDO $db): void {
     $cols=array_column($db->query('PRAGMA table_info(room_messages)')->fetchAll(PDO::FETCH_ASSOC),'name');
     if(array_diff(['id','uid','room_id','body','ts','kind'],$cols))throw new RuntimeException('room_messages schema mismatch');
     $db->exec('CREATE INDEX IF NOT EXISTS va_room_uid_kind_ts ON room_messages(uid,kind,ts)');
-    if(is_link(VA_DB))throw new RuntimeException('Invalid anti-abuse path');
+    if(is_link(vaPath()))throw new RuntimeException('Invalid anti-abuse path');
     $mask=umask(0077);
     try{
-        $a=new PDO('sqlite:'.VA_DB,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-        if(!chmod(VA_DB,0600))throw new RuntimeException('DB permissions');
+        $a=new PDO('sqlite:'.vaPath(),null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+        if(!chmod(vaPath(),0600))throw new RuntimeException('DB permissions');
         $a->exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL');
-        $a->exec("CREATE TABLE IF NOT EXISTS va_events(minute INTEGER NOT NULL,uid INTEGER NOT NULL,reason TEXT NOT NULL,hits INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(minute,uid,reason)); CREATE TABLE IF NOT EXISTS va_meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL);");
+        $a->exec("CREATE TABLE IF NOT EXISTS va_events(minute INTEGER NOT NULL,uid INTEGER NOT NULL,reason TEXT NOT NULL,hits INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(minute,uid,reason)); CREATE TABLE IF NOT EXISTS va_meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS va_v3_window(kind TEXT NOT NULL,subject TEXT NOT NULL,expires INTEGER NOT NULL);
+            CREATE INDEX IF NOT EXISTS va_v3_window_expires ON va_v3_window(expires);
+            CREATE INDEX IF NOT EXISTS va_v3_window_subject ON va_v3_window(kind,subject,expires);");
     }finally{umask($mask);}
 }
 function vaLog(int $uid,string $reason): void {

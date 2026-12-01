@@ -26,3 +26,11 @@ COPY deploy/99-voice-security.ini /usr/local/etc/php/conf.d/99-voice-security.in
 # VOICE_APACHE_SECURITY_V1
 COPY deploy/voice-apache-security.conf /etc/apache2/conf-available/voice-apache-security.conf
 RUN a2enconf voice-apache-security && apache2ctl configtest
+
+COPY licenses /var/www/html/public/licenses
+COPY deploy/voice-invite-route.conf /etc/apache2/conf-available/voice-invite-route.conf
+RUN a2enmod alias && a2enconf voice-invite-route && apache2ctl configtest
+
+COPY deploy/voice-entrypoint.sh /usr/local/bin/voice-entrypoint.sh
+ENTRYPOINT ["/bin/sh", "/usr/local/bin/voice-entrypoint.sh"]
+CMD ["apache2-foreground"]

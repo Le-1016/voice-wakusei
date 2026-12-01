@@ -2,7 +2,87 @@
 declare(strict_types=1);
 $db = new PDO('sqlite:'.(getenv('KURENAI_DB') ?: '/var/lib/kurenai/site.sqlite'),null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
 $db->exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
-$db->exec('CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT CHECK(id BETWEEN 0 AND 999999), nickname TEXT NOT NULL, password TEXT NOT NULL, role TEXT NOT NULL DEFAULT "user", created INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS attempts(ip TEXT NOT NULL, ts INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS attempts_ip ON attempts(ip,ts); CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, uid INTEGER NOT NULL REFERENCES users(id), body TEXT NOT NULL, ts INTEGER NOT NULL)');
+$db->exec(<<<'SQL'
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT CHECK(id BETWEEN 0 AND 999999),
+    nickname TEXT NOT NULL,
+    password TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'user',
+    created INTEGER NOT NULL,
+    public_id INTEGER,
+    bio TEXT NOT NULL DEFAULT '',
+    status_message TEXT NOT NULL DEFAULT '',
+    name_color TEXT NOT NULL DEFAULT '#FFFFFF',
+    presence TEXT NOT NULL DEFAULT 'online'
+);
+CREATE TABLE IF NOT EXISTS attempts (ip TEXT NOT NULL, ts INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS attempts_ip ON attempts(ip, ts);
+CREATE TABLE IF NOT EXISTS messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    uid INTEGER NOT NULL REFERENCES users(id),
+    body TEXT NOT NULL,
+    ts INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    reporter_id INTEGER NOT NULL,
+    reporter_code TEXT NOT NULL,
+    target_id INTEGER NOT NULL,
+    target_code TEXT NOT NULL,
+    target_name TEXT NOT NULL,
+    room_id INTEGER,
+    message_id INTEGER,
+    evidence TEXT,
+    reason TEXT NOT NULL,
+    detail TEXT NOT NULL,
+    created INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'resolved'))
+);
+CREATE INDEX IF NOT EXISTS reports_reporter_created ON reports(reporter_id, created);
+CREATE TABLE IF NOT EXISTS admin_audit (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    admin_id INTEGER NOT NULL,
+    action TEXT NOT NULL,
+    subject_id INTEGER NOT NULL,
+    public_code TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    created INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rooms (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    owner INTEGER NOT NULL,
+    capacity INTEGER NOT NULL DEFAULT 10,
+    official INTEGER NOT NULL DEFAULT 0,
+    join_password_hash TEXT,
+    created INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS room_members (
+    room_id INTEGER NOT NULL,
+    uid INTEGER NOT NULL,
+    touched INTEGER NOT NULL,
+    PRIMARY KEY(room_id,uid),
+    FOREIGN KEY(room_id) REFERENCES rooms(id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS room_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    room_id INTEGER NOT NULL,
+    uid INTEGER NOT NULL,
+    body TEXT NOT NULL,
+    ts INTEGER NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'message',
+    FOREIGN KEY(room_id) REFERENCES rooms(id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS room_msg_index
+ON room_messages(room_id,id);
+SQL);
+require_once __DIR__.'/site-schema.php';
+voiceInitializeSiteSchema($db);
 function e(string $s):string{return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function displayCode(int $id): string {
     global $db;
@@ -48,19 +128,7 @@ function registerWithPublicId(
     $db->exec('BEGIN IMMEDIATE');
 
     try {
-        $number = $db->query(
-            'SELECT MIN(a.public_id+1)
-             FROM users a
-             WHERE a.public_id BETWEEN 0 AND 999998
-             AND NOT EXISTS (
-                 SELECT 1 FROM users b
-                 WHERE b.public_id=a.public_id+1
-             )'
-        )->fetchColumn();
-
-        if ($number === null || $number === false) {
-            throw new PDOException('識別番号に空きがありません。');
-        }
+        $number = voiceNextPublicId($db);
 
         $q = $db->prepare(
             'INSERT INTO users

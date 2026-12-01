@@ -46,42 +46,6 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 $db->exec('PRAGMA busy_timeout=5000');
 $db->exec('PRAGMA foreign_keys=ON');
 
-$db->exec("
-CREATE TABLE IF NOT EXISTS rooms (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    owner INTEGER NOT NULL,
-    capacity INTEGER NOT NULL DEFAULT 10,
-    official INTEGER NOT NULL DEFAULT 0,
-    created INTEGER NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS room_members (
-    room_id INTEGER NOT NULL,
-    uid INTEGER NOT NULL,
-    touched INTEGER NOT NULL,
-    PRIMARY KEY(room_id,uid),
-    FOREIGN KEY(room_id) REFERENCES rooms(id)
-        ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS room_messages (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    room_id INTEGER NOT NULL,
-    uid INTEGER NOT NULL,
-    body TEXT NOT NULL,
-    ts INTEGER NOT NULL,
-    kind TEXT NOT NULL DEFAULT 'message',
-    FOREIGN KEY(room_id) REFERENCES rooms(id)
-        ON DELETE CASCADE
-);
-
-CREATE INDEX IF NOT EXISTS room_msg_index
-ON room_messages(room_id,id);
-
-
-");
-
 /* VOICE_ROOM_CONTROL_V1 */
 require_once __DIR__.'/../app/voice-room-control.php';
 
