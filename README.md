@@ -26,24 +26,6 @@ Webアプリケーションの開発からサーバー構築、セキュリテ�
 | 管理者認証 | TOTP |
 
 
-## システム構成図
-
-```mermaid
-flowchart TD
-    A[利用者] --> B[Cloudflare Tunnel]
-    B --> C[招待認証ゲートウェイ]
-    C --> D[Nginx WAF]
-    D --> E[Docker / Apache]
-    E --> F[PHP Application]
-    F --> G[(SQLite)]
-    F --> H[管理・監視機能]
-    F -->|認証トークン発行| A
-    A <-->|WebRTC| I[LiveKit]
-```
-
-Web通信とリアルタイム音声通信を分離し、
-多層的なアクセス管理とセキュリティ対策を実装しています。
-
 ## 主な機能
 
 ### コミュニケーション
