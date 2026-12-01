@@ -110,7 +110,7 @@ if ($p === 'registered') {
     unset($_SESSION['registration_id']);
 }
 ?>
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紅 KURENAI</title><link rel="stylesheet" href="/assets/style.css"><script src="/assets/validation.js?v=3" defer></script><script src="/assets/space.js?v=1795927732" defer></script><link rel="stylesheet" href="/assets/voice-general-ui.css?v=1"><link rel="stylesheet" href="/assets/voice-observatory.css?v=1">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice惑星</title><link rel="stylesheet" href="/assets/style.css"><script src="/assets/validation.js?v=3" defer></script><script src="/assets/space.js?v=1795927732" defer></script><link rel="stylesheet" href="/assets/voice-general-ui.css?v=1"><link rel="stylesheet" href="/assets/voice-observatory.css?v=1">
 </head><body><?php require __DIR__.'/../app/templates/header.php'; ?><main>
 <?php if($err && !(($_POST['action']??'')==='profile' && (preg_match('/^\s*$/u',$nick) || !preg_match('/^.{1,30}$/usD',$nick)))):?><p class="error"><?=e($err)?></p><?php endif;?>
 <?php if(!$user && $p==='registered'): ?>

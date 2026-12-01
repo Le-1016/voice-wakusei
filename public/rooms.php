@@ -530,7 +530,7 @@ $search=trim((string)($_GET['q']??''));
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>紅 KURENAI</title>
+<title>Voice惑星</title>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/rooms.css">
 <link rel="stylesheet" href="/assets/voice-rtc-ui.css?v=compact2">
