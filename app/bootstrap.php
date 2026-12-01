@@ -80,6 +80,25 @@ CREATE TABLE IF NOT EXISTS room_messages (
 
 CREATE INDEX IF NOT EXISTS room_msg_index
 ON room_messages(room_id,id);
+CREATE TABLE IF NOT EXISTS voice_rtc_rooms (
+    room_id INTEGER PRIMARY KEY,
+    enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1))
+);
+CREATE TABLE IF NOT EXISTS voice_rtc_members (
+    room_id INTEGER NOT NULL,
+    uid INTEGER NOT NULL,
+    identity TEXT NOT NULL,
+    issued_at INTEGER NOT NULL,
+    touched INTEGER NOT NULL,
+    PRIMARY KEY(room_id, uid)
+);
+CREATE TABLE IF NOT EXISTS voice_rtc_restrictions (
+    room_id INTEGER NOT NULL,
+    uid INTEGER NOT NULL,
+    ban_until INTEGER,
+    mute_until INTEGER,
+    PRIMARY KEY(room_id, uid)
+);
 SQL);
 require_once __DIR__.'/site-schema.php';
 voiceInitializeSiteSchema($db);

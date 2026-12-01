@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 function rtcLock() {
-    $fp = fopen('/var/lib/kurenai/voice-rtc.lock', 'c');
+    $data = getenv('VOICE_DATA_DIR') ?: '/var/lib/kurenai';
+    $fp = fopen($data.'/voice-rtc.lock', 'c');
     if ($fp === false) throw new RuntimeException('RTC lock unavailable');
     if (!flock($fp, LOCK_EX)) { fclose($fp); throw new RuntimeException('RTC lock failed'); }
     return $fp;

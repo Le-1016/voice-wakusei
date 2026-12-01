@@ -46,14 +46,8 @@ $reportPending=(int)$db->query(
 
         <p><?=nl2br(e($report['detail']))?></p>
 
-        <?php if($report['evidence']!==null): ?>
-
-        <p>保存された発言</p>
-
-        <blockquote>
-            <?=nl2br(e($report['evidence']))?>
-        </blockquote>
-
+        <?php if($report['message_id']!==null): ?>
+        <p><a href="#voice-evidence-panel">保存された発言を証拠パネルで確認</a></p>
         <?php endif; ?>
 
     <div class="vw-report-actions">

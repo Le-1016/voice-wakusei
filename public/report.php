@@ -168,13 +168,24 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
                 );
             }
 
+            if ($messageId !== null) {
+                $q = $db->prepare("SELECT 1 FROM room_messages m
+                    JOIN room_members rm ON rm.room_id=m.room_id
+                    WHERE m.id=? AND m.room_id=? AND m.uid=? AND m.kind='message'
+                    AND rm.uid=? AND rm.touched>=?");
+                $q->execute([$messageId, $roomId, (int)$target['id'], $uid, $now-300]);
+                if (!$q->fetchColumn()) {
+                    throw new DomainException('通報できる発言が見つかりません。');
+                }
+            }
+            veReportHook($db);
             $q=$db->prepare(
                 'INSERT INTO reports
                 (reporter_id,reporter_code,
                  target_id,target_code,target_name,
-                 room_id,message_id,evidence,
+                 room_id,message_id,
                  reason,detail,created)
-                 VALUES(?,?,?,?,?,?,?,?,?,?,?)'
+                 VALUES(?,?,?,?,?,?,?,?,?,?)'
             );
 
             $q->execute([
@@ -182,7 +193,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
                 (int)$target['id'],
                 code((int)$target['id']),
                 $target['nickname'],
-                $roomId,$messageId,$evidence,
+                $roomId,$messageId,
                 $reason,$detail,$now
             ]);
 
@@ -198,7 +209,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
         }catch(Throwable $ex){
 
             $db->exec('ROLLBACK');
-            error_log($ex->getMessage());
+            error_log('VOICE report submission failed: '.get_class($ex));
             $error='通報できませんでした。';
         }
     }

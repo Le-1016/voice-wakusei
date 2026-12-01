@@ -54,6 +54,7 @@ function veInit(PDO $db): void {
         try{$f=fopen(veKeyPath(),'xb');if(!$f)throw new RuntimeException('Key creation failed');try{if(fwrite($f,random_bytes(32))!==32||!fflush($f))throw new RuntimeException('Key write failed');}finally{fclose($f);}}finally{umask($mask);}
     }
     $test=veSeal(['test'=>'ok']);if(veOpen($test)!==['test'=>'ok'])throw new RuntimeException('Crypto self-test failed');
+    veMigrateReportEvidence($db);
 }
 function veDevice(): ?string {
     static $done=false,$id=null;
@@ -109,6 +110,55 @@ function vePostHook(PDO $db,array $ctx): void {
     $uid=(int)$ctx['uid'];$device=$db->quote($ctx['device']);
     $db->exec("CREATE TEMP TRIGGER IF NOT EXISTS ve_post_capture AFTER INSERT ON main.room_messages WHEN NEW.uid=$uid AND NEW.kind='message' BEGIN INSERT INTO ve_posts(message_id,uid,device,ts) VALUES(NEW.id,NEW.uid,$device,NEW.ts); END");
 }
+function veMigrateReportEvidence(PDO $db): void {
+    // Old SQLite pages, WAL files and backups need their own retention and disposal policy.
+    $db->exec('PRAGMA secure_delete=ON');
+    $db->exec('BEGIN IMMEDIATE');
+    try {
+        $legacy = $db->prepare('SELECT r.id, r.target_id, r.created, r.evidence, v.sealed
+            FROM reports r LEFT JOIN ve_evidence v ON v.report_id=r.id
+            WHERE r.evidence IS NOT NULL ORDER BY r.id LIMIT 100');
+        $store = $db->prepare('INSERT INTO ve_evidence(report_id, created, target_uid, sealed) VALUES(?, ?, ?, ?)');
+        $clear = $db->prepare('UPDATE reports SET evidence=NULL WHERE id=?');
+        do {
+            $legacy->execute();
+            $rows = $legacy->fetchAll(PDO::FETCH_ASSOC);
+            $legacy->closeCursor();
+            foreach ($rows as $row) {
+                $id = (int)$row['id'];
+                if ($row['sealed'] === null) {
+                    $sealed = veSeal([
+                        'format' => 'voice-evidence-v1',
+                        'captured_at' => (int)$row['created'],
+                        'report' => ['report_id' => $id, 'reported_evidence' => $row['evidence']],
+                        'source' => 'legacy report snapshot',
+                    ]);
+                    $store->execute([$id, $row['created'], $row['target_id'], $sealed]);
+                } else {
+                    $package = veOpen($row['sealed']);
+                    if (($package['report']['report_id'] ?? null) !== $id
+                        || ($package['report']['reported_evidence'] ?? null) !== $row['evidence']) {
+                        throw new RuntimeException('Legacy report evidence differs from the sealed snapshot');
+                    }
+                }
+                $clear->execute([$id]);
+            }
+        } while (count($rows) === 100);
+        $db->exec(<<<'SQL'
+CREATE TRIGGER IF NOT EXISTS ve_no_plain_report_insert
+BEFORE INSERT ON reports WHEN NEW.evidence IS NOT NULL
+BEGIN SELECT RAISE(ABORT, 'Plaintext report evidence is disabled'); END;
+CREATE TRIGGER IF NOT EXISTS ve_no_plain_report_update
+BEFORE UPDATE OF evidence ON reports WHEN NEW.evidence IS NOT NULL
+BEGIN SELECT RAISE(ABORT, 'Plaintext report evidence is disabled'); END;
+SQL);
+        $db->exec('COMMIT');
+    } catch (Throwable $error) {
+        $db->exec('ROLLBACK');
+        throw $error;
+    }
+}
+
 function veReportHook(PDO $db): void {
     // Same SQLite transaction as the report. If sealing fails, the report INSERT fails rather than silently losing evidence.
     veKey();
@@ -120,7 +170,7 @@ function veReportHook(PDO $db): void {
 CREATE TEMP TRIGGER IF NOT EXISTS ve_report_capture AFTER INSERT ON main.reports BEGIN
   INSERT INTO ve_evidence(report_id,created,target_uid,sealed)
   VALUES(NEW.id,CAST(strftime('%s','now') AS INTEGER),NEW.target_id,ve_seal_report(
-    NEW.id,NEW.created,NEW.reporter_id,NEW.reporter_code,NEW.target_id,NEW.target_code,NEW.target_name,NEW.room_id,NEW.message_id,NEW.evidence,NEW.reason,NEW.detail,
+    NEW.id,NEW.created,NEW.reporter_id,NEW.reporter_code,NEW.target_id,NEW.target_code,NEW.target_name,NEW.room_id,NEW.message_id,NULL,NEW.reason,NEW.detail,
     (SELECT body FROM room_messages WHERE id=NEW.message_id AND room_id=NEW.room_id AND uid=NEW.target_id AND kind='message'),
     (SELECT ts FROM room_messages WHERE id=NEW.message_id AND room_id=NEW.room_id AND uid=NEW.target_id AND kind='message'),
     (SELECT p.device FROM ve_posts p JOIN room_messages m ON m.id=p.message_id WHERE p.message_id=NEW.message_id AND p.uid=NEW.target_id AND m.room_id=NEW.room_id AND m.uid=NEW.target_id AND m.kind='message')
@@ -131,9 +181,6 @@ SQL);
 function veRequest(PDO $db,string $page): void {
     // No cookie issuance for guests; link only successfully authenticated sessions.
     try{$ctx=veObserve($db);if($page==='rooms'&&$ctx!==null&&($_SERVER['REQUEST_METHOD']??'')==='POST'&&($_POST['action']??null)==='send')vePostHook($db,$ctx);}catch(Throwable $ex){error_log('VOICE device observation failed: '.get_class($ex));}
-    if($page==='report'&&($_SERVER['REQUEST_METHOD']??'')==='POST'){
-        try{veReportHook($db);}catch(Throwable $ex){error_log('VOICE evidence hook unavailable');http_response_code(503);exit('証拠保全を準備できません。時間をおいて再度通報してください。');}
-    }
 }
 function veAdmin(PDO $db): bool {
     $uid=$_SESSION['uid']??null;if(!is_int($uid))return false;
@@ -178,7 +225,10 @@ function veAdminHandle(PDO $db): void {
             }
         }else{
             $q=$db->prepare('SELECT sealed,report_id,target_uid FROM ve_evidence WHERE report_id=? AND created>=?');$q->execute([(int)$value,time()-180*86400]);$row=$q->fetch(PDO::FETCH_ASSOC);if(!$row)throw new DomainException('保全証拠がありません。');
-            $data=veOpen($row['sealed']);if((int)($data['report']['report_id']??-1)!==(int)$row['report_id']||(int)($data['report']['target_uid']??-1)!==(int)$row['target_uid'])throw new RuntimeException('Evidence binding mismatch');
+            $data=veOpen($row['sealed']);
+            if (($data['report']['report_id'] ?? null) !== (int)$row['report_id']) {
+                throw new RuntimeException('Evidence report ID mismatch');
+            }if((int)($data['report']['report_id']??-1)!==(int)$row['report_id']||(int)($data['report']['target_uid']??-1)!==(int)$row['target_uid'])throw new RuntimeException('Evidence binding mismatch');
             $package=['integrity'=>'authenticated ciphertext verified at export/view','ciphertext_sha256'=>hash('sha256',$row['sealed']),'evidence'=>$data];
             if($mode==='export'){
                 header('Cache-Control: no-store');header('Content-Type: application/json; charset=UTF-8');header('Content-Disposition: attachment; filename="voice-evidence-'.(int)$value.'.json"');echo json_encode($package,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);exit;
