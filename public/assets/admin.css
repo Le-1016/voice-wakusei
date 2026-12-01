@@ -1,0 +1,238 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+
+.admin-panel h1 {
+    color: #FF0000;
+    letter-spacing: .12em;
+}
+
+.admin-identity,
+.admin-code {
+    font-family: "Orbitron", "Consolas", monospace;
+    color: #FF0000;
+    letter-spacing: .12em;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.admin-stats section {
+    background: #080808;
+    border: 1px solid #FF0000;
+    padding: 20px;
+}
+
+.admin-stats strong {
+    display: block;
+    color: #FF0000;
+    font: 32px "Consolas", monospace;
+    margin-top: 10px;
+}
+
+.admin-panel details {
+    margin: 12px 0;
+    padding: 16px;
+    background: #080808;
+    border: 1px solid #FF0000;
+    border-radius: 0;
+}
+
+.admin-panel summary {
+    cursor: pointer;
+}
+
+.admin-panel summary:hover {
+    color: #FF0000;
+}
+
+.admin-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #FF0000;
+    overflow-wrap: anywhere;
+}
+
+.admin-item small,
+.admin-disabled {
+    color: #AAAAAA;
+}
+
+
+/* Administration Moderation */
+
+.admin-operation-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #FF0000;
+    color: #000000;
+    text-decoration: none;
+}
+
+.admin-operation-link:hover {
+    background: #FF6666;
+}
+
+button.admin-danger {
+    background: #FF0000;
+    color: #FFFFFF;
+}
+
+button.admin-danger:hover {
+    background: #CC0000;
+}
+
+.admin-log {
+    padding: 16px;
+    margin: 12px 0;
+    background: #101010;
+    border: 1px solid #FF0000;
+    overflow-wrap: anywhere;
+}
+
+.admin-log small {
+    color: #AAAAAA;
+}
+
+/* End Administration Moderation */
+
+
+.delete-control {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.delete-control > summary {
+    color: #FF0000;
+}
+
+button.admin-danger {
+    background: #FF0000;
+    color: #FFFFFF;
+}
+
+
+/* Admin SVG Icons */
+
+.admin-feature-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    vertical-align: middle;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+h3 .admin-feature-icon {
+    width: 30px;
+    height: 30px;
+    margin-right: 12px;
+}
+
+summary:hover .admin-feature-icon {
+    stroke: #FF6666;
+}
+
+/* End Admin SVG Icons */
+
+
+/* VOICE_REPORT_ACTIONS_V1 */
+
+html body .admin-report .vw-report-actions {
+    border: 1px solid #ff0000 !important;
+    background: #000000 !important;
+    padding: 16px !important;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+html body .admin-report .vw-report-actions h4 {
+    color: #ff0000 !important;
+    margin: 0 0 16px;
+    font-weight: normal;
+}
+
+html body .admin-report .vw-report-actions a.vw-report-level {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 10px 0;
+    text-align: center;
+    text-decoration: none !important;
+    background: #000000 !important;
+    border: 1px solid currentColor !important;
+    border-radius: 0 !important;
+}
+
+html body .admin-report a.vw-report-purple {
+    color: #a096f8 !important;
+}
+
+html body .admin-report a.vw-report-yellow {
+    color: #ffd43b !important;
+}
+
+html body .admin-report a.vw-report-red {
+    color: #ff3030 !important;
+}
+
+html body .admin-report .vw-report-actions form {
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+html body .admin-report button.vw-report-resolve {
+    display: block !important;
+    width: 100% !important;
+    padding: 14px !important;
+    color: #ff0000 !important;
+    background: #000000 !important;
+    border: 1px solid #ff0000 !important;
+    border-radius: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font: inherit;
+    cursor: pointer;
+}
+
+html body .admin-report button.vw-report-resolve:hover {
+    color: #000000 !important;
+    background: #ff0000 !important;
+}
+
+html body .admin-report .vw-report-level:hover {
+    filter: brightness(1.35);
+}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

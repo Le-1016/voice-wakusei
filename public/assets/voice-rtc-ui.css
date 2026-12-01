@@ -1,0 +1,124 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+.voice-rtc-panel{border:1px solid #343650;background:#10111C;padding:1rem;margin:1rem 0;color:#EEEEFA}.voice-rtc-panel h2{font-size:1.1rem;color:#A096F8;margin:0 0 .5rem}.voice-rtc-panel p{margin:.4rem 0}.voice-rtc-panel button{margin:.2rem;border-radius:0}.voice-rtc-panel button:disabled{opacity:.45;cursor:not-allowed}.voice-rtc-panel ul{padding-left:1.2rem}.voice-rtc-panel li{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.voice-rtc-panel input[type=range]{max-width:40%}
+
+/* ===== chat area bigger ===== */
+.chat-log {
+    min-height: 520px;
+}
+
+@media (max-width: 900px) {
+    .chat-log {
+        min-height: 420px;
+    }
+}
+
+/* ===== voice rtc fold ===== */
+.voice-rtc-fold {
+    margin: 18px 0;
+    border: 1px solid #343650;
+    background: #10111C;
+}
+
+.voice-rtc-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    font-size: 20px;
+    color: #A096F8;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.voice-rtc-summary::-webkit-details-marker {
+    display: none;
+}
+
+.voice-rtc-summary::before {
+    content: "▶";
+    color: #EEEEFA;
+    font-size: 16px;
+    transition: transform .2s ease;
+}
+
+.voice-rtc-fold[open] .voice-rtc-summary::before {
+    transform: rotate(90deg);
+}
+
+.voice-rtc-body {
+    padding: 0 24px 24px;
+    border-top: 1px solid #2b2d45;
+}
+
+/* VOICE_UI_FINISH_V1 */
+.voice-rtc-finish.voice-rtc-fold{border:1px solid #343650;background:#10111C;margin:12px 0;border-radius:0}
+.voice-rtc-finish .voice-rtc-summary{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;font-size:1rem;color:#A096F8;list-style:none;min-height:44px;box-sizing:border-box}
+.voice-rtc-finish .voice-rtc-summary::-webkit-details-marker{display:none}
+.voice-rtc-finish .voice-rtc-summary::before{content:"▼";font-size:.8rem;transform:none;transition:none;color:inherit}
+.voice-rtc-finish[open] .voice-rtc-summary::before{content:"▲";transform:none}
+.voice-rtc-finish [data-voice-count]{margin-left:auto;font-size:.85rem;color:#A7A9C3;white-space:nowrap}
+.voice-rtc-finish .voice-rtc-panel{margin:0;border:0;border-top:1px solid #343650;padding:12px;background:transparent}
+.voice-rtc-finish [data-voice-list]{list-style:none;padding:0;margin:10px 0;border:1px solid #343650}
+.voice-rtc-finish [data-voice-list] li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px;border-bottom:1px solid #343650;min-height:40px;box-sizing:border-box}
+.voice-rtc-finish [data-voice-list] li:last-child{border-bottom:0}
+.voice-rtc-finish .voice-person-name{overflow-wrap:anywhere;min-width:0;flex:1}
+.voice-rtc-finish .voice-person-state,.voice-rtc-finish .voice-empty,.voice-rtc-finish .voice-note{color:#A7A9C3;font-size:.85rem}
+.voice-rtc-finish .voice-speaking .voice-person-state{color:#70DBA1}
+.voice-rtc-finish .voice-volume{display:flex;align-items:center;gap:8px;width:100%;font-size:.8rem}
+.voice-rtc-finish .voice-volume input[type=range]{flex:1;max-width:none;min-width:0;accent-color:#8074D8}
+.voice-rtc-finish .voice-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.voice-rtc-finish .voice-controls button{margin:0;min-height:44px;white-space:normal;padding:8px;border-radius:0}
+.voice-rtc-finish [data-voice-join],.voice-rtc-finish [data-voice-leave]{grid-column:1/-1}
+.voice-rtc-finish [data-voice-leave]{color:#FF5555;border:1px solid #FF5555;background:transparent}
+.voice-rtc-finish:not(.voice-connected) [data-voice-leave],.voice-rtc-finish:not(.voice-connected) [data-voice-mic],.voice-rtc-finish:not(.voice-connected) [data-voice-speaker],.voice-rtc-finish.voice-connected [data-voice-join]{display:none}
+html[data-voice-admin] .voice-rtc-finish .voice-rtc-summary{color:#FF0000}
+
+/* VOICE_COMPACT_V2 */
+.voice-rtc-finish .voice-icon{width:22px;height:22px;flex:none;vertical-align:middle}
+.voice-rtc-finish .voice-rtc-summary .voice-icon{width:18px;height:18px}
+.voice-rtc-finish .voice-slash{display:none}
+.voice-rtc-finish button[aria-pressed="false"] .voice-slash{display:inline}
+.voice-rtc-finish [data-voice-list]{border:0;margin:4px 0 8px}
+.voice-rtc-finish [data-voice-list][hidden]{display:none!important}
+.voice-rtc-finish [data-voice-list] li{padding:4px 2px;min-height:36px;gap:4px 8px;border-bottom:0}
+.voice-rtc-finish .voice-avatar{position:relative;display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border:2px solid #343650;border-radius:50%;overflow:hidden;background:#191B33;color:#EEEEFA;font-size:14px;box-sizing:border-box}
+.voice-rtc-finish .voice-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.voice-rtc-finish .voice-speaking .voice-avatar{border-color:#43B581}
+.voice-rtc-finish .voice-volume{padding-left:40px;box-sizing:border-box;width:100%;max-width:360px}
+.voice-rtc-finish .voice-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.voice-rtc-finish .voice-controls button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:8px 4px;font-size:.85rem;min-height:44px;background:#191B33;color:#EEEEFA;border:1px solid #343650}
+.voice-rtc-finish .voice-controls button[aria-pressed="true"]{color:#A096F8;border-color:#8074D8}
+.voice-rtc-finish .voice-controls [data-voice-join]{background:#8074D8;color:#020308;grid-column:1/-1}
+.voice-rtc-finish .voice-controls [data-voice-leave]{grid-column:auto;color:#FF5555;border-color:#FF5555;background:transparent}
+.voice-rtc-finish .voice-controls button:focus-visible{outline:2px solid #A096F8;outline-offset:2px}
+.voice-rtc-finish.voice-connected [data-voice-status]{color:#70DBA1;font-size:.9rem}
+.voice-rtc-finish .voice-note{font-size:.75rem}
+@media(max-width:480px){.voice-rtc-finish .voice-controls button:not([data-voice-join]){flex-direction:column;font-size:.72rem;gap:3px}.voice-rtc-finish .voice-person-state{font-size:.75rem}}
+
+.voice-rtc-finish:not(.voice-connected) .voice-controls [data-voice-leave],.voice-rtc-finish:not(.voice-connected) .voice-controls [data-voice-mic],.voice-rtc-finish:not(.voice-connected) .voice-controls [data-voice-speaker],.voice-rtc-finish.voice-connected .voice-controls [data-voice-join]{display:none}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

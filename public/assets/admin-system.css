@@ -1,0 +1,308 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+
+/* VOICE ADMIN RED THEME */
+
+html[data-voice-admin],
+html[data-voice-admin] body {
+    background: #000000 !important;
+    color: #EEEEEE;
+    color-scheme: dark;
+}
+
+html[data-voice-admin] canvas:not(.voice-system-graph) {
+    display: none !important;
+}
+
+html[data-voice-admin] .site-header,
+html[data-voice-admin] .site-footer {
+    background: #000000 !important;
+    border-color: #FF3030 !important;
+}
+
+html[data-voice-admin] .site-logo {
+    filter: grayscale(1);
+}
+
+html[data-voice-admin] main details,
+html[data-voice-admin] .admin-panel,
+html[data-voice-admin] .admin-item,
+html[data-voice-admin] .admin-log {
+    background: #100909 !important;
+    border-color: #502020 !important;
+}
+
+html[data-voice-admin] h1,
+html[data-voice-admin] h2,
+html[data-voice-admin] h3,
+html[data-voice-admin] h4,
+html[data-voice-admin] .admin-code,
+html[data-voice-admin] .current-link,
+html[data-voice-admin] .admin-nav,
+html[data-voice-admin] main a {
+    color: #FF3030 !important;
+    border-color: #502020 !important;
+}
+
+html[data-voice-admin] input,
+html[data-voice-admin] textarea,
+html[data-voice-admin] select {
+    background: #190909 !important;
+    border-color: #502020 !important;
+    color: #EEEEEE !important;
+}
+
+html[data-voice-admin] button {
+    background: #FF3030 !important;
+    border-color: #FF3030 !important;
+    color: #000000 !important;
+}
+
+html[data-voice-admin] button:hover {
+    background: #FF9999 !important;
+}
+
+html[data-voice-admin] .admin-feature-icon {
+    stroke: #FF3030 !important;
+}
+
+html[data-voice-admin] summary:hover,
+html[data-voice-admin] details[open] > summary {
+    color: #FF3030 !important;
+}
+
+html[data-voice-admin] hr {
+    border-color: #502020 !important;
+}
+
+html[data-voice-admin] ::selection {
+    background: #FF3030;
+    color: #000000;
+}
+
+/* BTOP STYLE SYSTEM MONITOR */
+
+.voice-system {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.voice-system h3,
+.voice-system h4 {
+    margin: 0 0 12px;
+    font-weight: normal;
+    letter-spacing: .08em;
+}
+
+.vs-panel {
+    background: #080303;
+    border: 1px solid #502020;
+    padding: 14px;
+    margin: 10px 0;
+    min-width: 0;
+}
+
+.vs-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.voice-system strong {
+    color: #FF3030;
+    font-weight: normal;
+}
+
+.vs-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.voice-system-graph {
+    display: block;
+    width: 100%;
+    height: 150px;
+    margin: 8px 0;
+}
+
+.vs-core {
+    display: grid;
+    grid-template-columns: 64px minmax(0,1fr) 60px;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0;
+}
+
+.voice-system progress {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border: 0;
+    background: #301515;
+    color: #FF3030;
+    border-radius: 0;
+}
+
+.voice-system progress::-webkit-progress-bar {
+    background: #301515;
+}
+
+.voice-system progress::-webkit-progress-value {
+    background: #FF3030;
+}
+
+.voice-system progress::-moz-progress-bar {
+    background: #FF3030;
+}
+
+.vs-table-wrap {
+    overflow-x: auto;
+}
+
+.vs-table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+.vs-table th,
+.vs-table td {
+    padding: 7px;
+    border-bottom: 1px solid #301515;
+    overflow-wrap: anywhere;
+}
+
+.vs-table th {
+    color: #FF5555;
+}
+
+.vs-caption {
+    color: #AA7777;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .vs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .voice-system {
+        font-size: 12px;
+    }
+}
+
+
+/* FINAL ADMIN RED OVERRIDE */
+
+html[data-voice-admin] body,
+html[data-voice-admin] main {
+    background: #000000 !important;
+}
+
+html[data-voice-admin] main * {
+    border-color: #FF0000 !important;
+    box-shadow: none !important;
+}
+
+html[data-voice-admin] main details {
+    background: #080808 !important;
+    border: 1px solid #FF0000 !important;
+}
+
+html[data-voice-admin] summary {
+    background: transparent !important;
+    border: none !important;
+}
+
+html[data-voice-admin] summary::marker {
+    color: #FF0000 !important;
+}
+
+html[data-voice-admin] main strong,
+html[data-voice-admin] .admin-code {
+    color: #FF0000 !important;
+}
+
+html[data-voice-admin] .admin-feature-icon {
+    stroke: #FF0000 !important;
+}
+
+
+/* PURE BLACK ADMIN */
+
+html[data-voice-admin],
+html[data-voice-admin] body {
+    background: #000000 !important;
+}
+
+/* 既存の背景色・グラデーションを完全撤去 */
+html[data-voice-admin][data-voice-admin] body * {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* 入力欄・ボタン */
+html[data-voice-admin][data-voice-admin] input,
+html[data-voice-admin][data-voice-admin] textarea,
+html[data-voice-admin][data-voice-admin] select,
+html[data-voice-admin][data-voice-admin] button {
+    background: #000000 !important;
+    border-color: #FF0000 !important;
+}
+
+/* 枠線は純赤 */
+html[data-voice-admin] main * {
+    border-color: #FF0000 !important;
+}
+
+/* 監視グラフ */
+html[data-voice-admin] .voice-system-graph {
+    background: #000000 !important;
+}
+
+/* メーター */
+html[data-voice-admin] progress::-webkit-progress-bar {
+    background: #000000 !important;
+}
+
+html[data-voice-admin] progress::-webkit-progress-value {
+    background: #FF0000 !important;
+}
+
+html[data-voice-admin] progress::-moz-progress-bar {
+    background: #FF0000 !important;
+}
+
+/* END PURE BLACK ADMIN */
+
+
+html[data-voice-admin][data-voice-admin] body button.admin-danger{display:block!important;visibility:visible!important;opacity:1!important;background:#000000!important;color:#FF0000!important;border:1px solid #FF0000!important;width:100%!important;min-height:48px;padding:12px!important;cursor:pointer!important;}html[data-voice-admin][data-voice-admin] body button.admin-danger:hover{background:#FF0000!important;color:#000000!important;}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

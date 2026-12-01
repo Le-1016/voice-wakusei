@@ -1,0 +1,953 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+:root{color-scheme:dark;--bg:#020308;--panel:#10111c;--surface:#191b33;--line:#343650;--red:#a096f8;--text:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;line-height:1.7}header,footer{background:var(--panel);padding:18px max(20px,calc((100% - 860px)/2));border-bottom:1px solid var(--red)}header{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:white;text-decoration:none;position:relative;display:inline-block;transition:color .25s}a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#a096f8;transform:scaleX(0);transform-origin:left;transition:transform .25s}a:hover,a:focus-visible{color:#a096f8}a:hover:after,a:focus-visible:after{transform:scaleX(1)}.brand,.red{color:#a096f8}.brand{font-size:25px;letter-spacing:4px}main{max-width:860px;margin:auto;padding:24px 20px;min-height:70vh}h1,h2{font-weight:normal;letter-spacing:2px}section,form{background:var(--panel);padding:20px;border:1px solid var(--line);margin:16px 0}label{display:block;margin-bottom:16px}input,textarea,button{font:inherit}input,textarea{display:block;width:100%;padding:12px;background:var(--surface);color:white;border:1px solid var(--line);margin-top:6px}button{background:#8074d8;color:white;border:0;padding:10px 22px;cursor:pointer}button:hover{background:#a096f8}article{border-bottom:1px solid var(--line);overflow-wrap:anywhere}small,footer{color:#a7a9c3}.error{color:#ff0000}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Profile UI v0.2 */
+
+.profile-header {
+    padding: 24px;
+}
+
+.profile-header h2 {
+    margin: 0 0 5px;
+    font-size: 26px;
+}
+
+.profile-form,
+.account-panel {
+    border-radius: 0;
+}
+
+.profile-form h2,
+.account-panel h2 {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+}
+
+.profile-form input,
+.profile-form textarea,
+.profile-form select {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus,
+.profile-form select:focus {
+    border-color: #a096f8;
+}
+
+.profile-form input.invalid {
+    border: 1px solid #a096f8;
+    outline: none;
+    box-shadow: none;
+}
+
+.field-warning {
+    color: #a096f8;
+    font-size: 13px;
+    margin: -14px 0 20px;
+}
+
+.profile-form input[type="color"] {
+    width: 65px;
+    height: 38px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.save-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.save-result {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.logout-form {
+    padding: 0;
+    background: transparent;
+    border: none;
+    text-align: right;
+}
+
+.logout-form button {
+    background: transparent;
+    border: 1px solid var(--line);
+}
+
+.logout-form button:hover {
+    color: #a096f8;
+    border-color: #a096f8;
+}
+
+/* テキスト入力欄のサイズ変更を禁止 */
+textarea {
+    resize: none;
+}
+
+.profile-form textarea {
+    height: 120px;
+    overflow-y: auto;
+}
+
+/* 共通フッター */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+footer.site-footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 20px 16px;
+    background: #10111c;
+    border: none;
+    border-top: 1px solid #a096f8;
+    color: #a7a9c3;
+    text-align: center;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    font-family: inherit;
+}
+
+/* Unified site layout */
+
+html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body > header {
+    width: 100%;
+    flex-shrink: 0;
+    margin: 0;
+    border-bottom: 1px solid #a096f8 !important;
+    background: #10111c;
+    box-shadow: none;
+}
+
+body > main {
+    flex: 1 0 auto !important;
+    min-height: 0 !important;
+    width: 100%;
+}
+
+body > footer {
+    position: static !important;
+    flex-shrink: 0;
+    width: 100% !important;
+    max-width: none !important;
+    margin: auto 0 0 0 !important;
+    padding: 20px 16px !important;
+    background: #10111c !important;
+    border: none !important;
+    border-top: 1px solid #a096f8 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    color: #a7a9c3;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+
+/* Common form validation */
+
+input.validation-invalid,
+textarea.validation-invalid,
+select.validation-invalid {
+    border: 1px solid #a096f8 !important;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.validation-warning {
+    display: block;
+    color: #a096f8;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 6px 0 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Registration complete UI */
+
+.registration-warning {
+    color: #a096f8;
+    font-family: "Noto Sans JP", "Yu Gothic",
+                 "Meiryo", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.registration-id {
+    color: #ffffff;
+    font-size: 36px;
+    letter-spacing: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+a.auth-cancel {
+    width: auto;
+    height: auto;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+    font-weight: normal;
+}
+
+a.auth-cancel::after {
+    display: block;
+}
+
+/* Login heading */
+
+main:has(> form > input[name="action"][value="login"]) > h1 {
+    text-align: center;
+    color: #a096f8;
+}
+
+/* Avatar UI */
+
+.avatar {
+    display: inline-block;
+    object-fit: cover;
+    border: 1px solid #343650;
+    border-radius: 0;
+    vertical-align: middle;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.avatar-empty {
+    background: #191b33;
+}
+
+.avatar-large {
+    width: 80px;
+    height: 80px;
+}
+
+.avatar-small {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+}
+
+.profile-header {
+    display: flow-root;
+}
+
+.profile-header .avatar-large {
+    float: left;
+    margin-right: 20px;
+    margin-bottom: 8px;
+}
+
+.avatar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.avatar-form input[type="file"] {
+    border-radius: 0;
+}
+
+.avatar-form input::file-selector-button {
+    font: inherit;
+    color: white;
+    background: #10111c;
+    border: 1px solid #343650;
+    padding: 8px 12px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+button.avatar-delete {
+    background: transparent;
+    border: 1px solid #343650;
+}
+
+button.avatar-delete:hover {
+    border-color: #a096f8;
+    color: #a096f8;
+}
+
+.avatar-error {
+    color: #a096f8;
+}
+
+/* Avatar crop editor */
+
+#avatar-editor {
+    position: fixed;
+    inset: 0;
+    width: min(720px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 24px;
+    overflow-y: auto;
+    background: #020308;
+    color: #ffffff;
+    border: 1px solid #343650;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#avatar-editor::backdrop {
+    background: rgba(0,0,0,.88);
+}
+
+.avatar-editor-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #a096f8;
+}
+
+.avatar-editor-header h2 {
+    flex: 1;
+    margin: 0;
+    font-weight: normal;
+    text-align: center;
+}
+
+#avatar-cancel {
+    color: #ffffff;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+#avatar-cancel:hover {
+    color: #a096f8;
+}
+
+#avatar-canvas {
+    display: block;
+    width: 100%;
+    max-width: 512px;
+    height: auto;
+    margin: 24px auto;
+    background: #020308;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+}
+
+#avatar-canvas:active {
+    cursor: grabbing;
+}
+
+.avatar-zoom-label {
+    max-width: 512px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+#avatar-zoom {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    accent-color: #a096f8;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.avatar-editor-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.avatar-editor-controls button {
+    color: #ffffff;
+    background: #10111c;
+    border: 1px solid #343650;
+    border-radius: 0;
+}
+
+.avatar-editor-controls button:hover {
+    color: #a096f8;
+    border-color: #a096f8;
+}
+
+.avatar-editor-save {
+    margin-top: 24px;
+    text-align: center;
+}
+
+#avatar-save {
+    min-width: 150px;
+    border-radius: 0;
+    background: #8074d8;
+}
+
+#avatar-save:hover {
+    background: #a096f8;
+}
+
+#avatar-save:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+#avatar-editor-notice:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #avatar-editor {
+        padding: 14px;
+    }
+
+    .avatar-editor-header h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* Voice Planet Header Logo */
+
+a.brand-image {
+    display: inline-flex;
+    align-items: center;
+}
+
+a.brand-image::after {
+    display: none;
+}
+
+.site-logo {
+    display: block;
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+a.brand-image .site-logo {
+    width: 120px;
+    height: auto;
+    max-height: 48px;
+    object-fit: contain;
+}
+
+@media (max-width: 640px) {
+    a.brand-image .site-logo {
+        width: 100px;
+        max-height: 40px;
+    }
+}
+
+
+
+/* Voice Planet Theme */
+
+body {
+    background: #020308;
+    color: #eeeefa;
+}
+
+body > header,
+body > footer,
+footer.site-footer {
+    background: #020308 !important;
+}
+
+body > header {
+    border-bottom: 1px solid #a096f8 !important;
+}
+
+body > footer,
+footer.site-footer {
+    border-top: 1px solid #a096f8 !important;
+}
+
+button {
+    background: #8074d8;
+    color: #020308;
+}
+
+button:hover {
+    background: #beb8fc;
+}
+
+body a.create-button,
+#avatar-save {
+    background: #8074d8;
+    color: #020308;
+}
+
+body a.create-button:hover,
+#avatar-save:hover {
+    background: #beb8fc;
+    color: #020308;
+}
+
+.logout-form button,
+button.avatar-delete,
+#avatar-cancel,
+.avatar-editor-controls button {
+    color: #eeeefa;
+}
+
+a:hover,
+a:focus-visible {
+    color: #a096f8;
+}
+
+a::after {
+    background: #a096f8;
+}
+
+/* 警告表示のみ純赤を維持 */
+
+.error,
+.red,
+.field-warning,
+.validation-warning,
+.registration-warning,
+.avatar-error {
+    color: #ff0000 !important;
+}
+
+.profile-form input.invalid,
+input.validation-invalid,
+textarea.validation-invalid,
+select.validation-invalid {
+    border: 1px solid #ff0000 !important;
+    outline: none;
+    box-shadow: none;
+}
+
+/* End Voice Planet Theme */
+
+/* Header logo size correction */
+
+header a.brand img {
+    display: block !important;
+    width: 160px !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
+
+/* Registration complete final */
+
+.registration-heading {
+    color: #a096f8;
+    text-align: center;
+    font-weight: normal;
+}
+
+.registration-complete {
+    padding: 32px 24px;
+    background: #10111c;
+    border: 1px solid #343650;
+    border-radius: 0;
+    text-align: center;
+}
+
+.registration-id-label {
+    margin-top: 30px;
+    color: #a7a9c3;
+}
+
+.registration-id {
+    color: #eeeefa;
+    font-size: 36px;
+    letter-spacing: 4px;
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+    user-select: all;
+}
+
+.registration-warning {
+    color: #ff0000 !important;
+    font-family: "Noto Sans JP", "Yu Gothic",
+                 "Meiryo", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 24px 0 30px;
+    line-height: 1.7;
+}
+
+a.registration-login {
+    display: inline-block;
+    min-width: 140px;
+    padding: 12px 30px;
+    background: #8074d8;
+    color: #020308;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+}
+
+a.registration-login:hover {
+    background: #beb8fc;
+    color: #020308;
+}
+
+a.registration-login::after {
+    display: none;
+}
+
+/* End registration complete final */
+
+/* Registration field validation */
+
+input.registration-invalid,
+input.registration-invalid:focus {
+    border: 1px solid #ff0000 !important;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.validation-warning {
+    color: #ff0000 !important;
+    font-size: 13px;
+    font-weight: normal;
+    display: block;
+    margin-top: 6px;
+}
+
+
+/* Password checklist UI */
+
+.password-rules {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+.password-rules li,
+.password-match {
+    color: #a7a9c3;
+    font-size: 14px;
+    line-height: 1.9;
+    font-family: "Noto Sans JP", "Yu Gothic",
+                 "Meiryo", sans-serif;
+    transition: color .2s;
+}
+
+.password-rules li.passed,
+.password-match.passed,
+.password-result {
+    color: #4ade80;
+}
+
+.password-result {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.password-result:empty {
+    display: none;
+}
+
+input.password-rule-invalid,
+input.password-rule-invalid:focus {
+    border: 1px solid #ff0000 !important;
+    outline: none;
+    box-shadow: none;
+}
+
+
+
+/* Dense starfield */
+
+html, body {
+    background: #020308;
+}
+
+body {
+    isolation: isolate;
+}
+
+body::before {
+    content: "" !important;
+    position: fixed;
+    inset: -640px 0 0 0;
+    z-index: 0 !important;
+    pointer-events: none;
+
+    background: url("/assets/starfield.svg?v=2")
+                repeat 0 0 / 640px 640px;
+
+    opacity: 0.9;
+    animation: space-flow 240s linear infinite;
+}
+
+body::after {
+    content: none !important;
+    animation: none;
+}
+
+body > header,
+body > main,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+body > main {
+    background: transparent !important;
+}
+
+@keyframes space-flow {
+    from {
+        transform: translate3d(0,0,0);
+    }
+    to {
+        transform: translate3d(0,640px,0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none !important;
+    }
+}
+
+/* End dense starfield */
+
+/* Full space background */
+
+body > header,
+body > footer,
+footer.site-footer {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+body > header,
+body > main,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* End full space background */
+
+/* 3D Space Background */
+
+html,
+body {
+    background: #020308;
+}
+
+body {
+    isolation: isolate;
+}
+
+/* 以前の平面的な星空を停止 */
+
+body::before,
+body::after {
+    content: none !important;
+    animation: none !important;
+}
+
+/* 立体的な宇宙背景 */
+
+body > #space-canvas {
+    position: fixed !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0 !important;
+    pointer-events: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ヘッダー・フッターにも星空を表示 */
+
+body > header,
+body > main,
+body > footer {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+/* End 3D Space Background */
+
+
+
+/* Admin Home Menu */
+
+.admin-nav {
+    color: #A096F8 !important;
+    font-family: "Orbitron", "Consolas", monospace;
+    letter-spacing: .12em;
+}
+
+.admin-home-menu {
+    padding: 20px;
+    background: #10111C;
+    border: 1px solid #343650;
+}
+
+.admin-home-menu p {
+    color: #A096F8;
+    font-family: "Consolas", monospace;
+    letter-spacing: .15em;
+    margin: 0 0 16px;
+}
+
+.admin-home-menu a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #8074D8;
+    color: #020308;
+    text-decoration: none;
+}
+
+.admin-home-menu a:hover {
+    background: #BEB8FC;
+}
+
+/* End Admin Home Menu */
+
+
+/* Report System */
+
+a.report-link {
+    color: #FF0000;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+a.report-link:hover {
+    text-decoration: underline;
+}
+
+.admin-report {
+    border: 1px solid #343650;
+    background: #10111C;
+    padding: 16px;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+.report-state {
+    color: #FF0000;
+}
+
+.admin-report blockquote {
+    background: #191B33;
+    border-left: 2px solid #A096F8;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+/* End Report System */
+
+
+/* Common Navigation */
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.site-header nav a.current-link {
+    color: #A096F8;
+}
+
+.site-header nav a.admin-nav {
+    color: #A096F8;
+    font-family: "Orbitron", "Consolas", monospace;
+    letter-spacing: .12em;
+}
+
+.site-header nav a.admin-nav:hover {
+    color: #BEB8FC;
+}
+
+@media (max-width: 600px) {
+    .site-header nav {
+        gap: 12px;
+    }
+}
+
+/* End Common Navigation */
+
+
+/* Header navigation unified */
+header nav a, .site-nav a, .header-nav a { color: #EEEEFA !important; text-decoration: none !important; border-bottom-color: transparent !important; }
+header nav a::after, .site-nav a::after, .header-nav a::after { display: none !important; }
+header nav a:hover, .site-nav a:hover, .header-nav a:hover { text-decoration: underline !important; text-underline-offset: 8px; text-decoration-thickness: 1px; }
+
+/* VOICE HEADER FINAL UNIFIED */
+html body .site-header nav a:any-link {color:#EEEEFA!important;font-family:inherit!important;font-size:inherit!important;font-weight:400!important;letter-spacing:normal!important;text-decoration:none!important;border:0!important;box-shadow:none!important;}
+html body .site-header nav a:any-link::before,html body .site-header nav a:any-link::after {content:none!important;display:none!important;}
+html body .site-header nav a:any-link:hover {text-decoration:underline!important;text-underline-offset:6px!important;text-decoration-thickness:1px!important;}
+html[data-voice-admin] body .site-header nav a:any-link {color:#FF0000!important;}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

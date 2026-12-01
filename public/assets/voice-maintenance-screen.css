@@ -1,0 +1,27 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#eee;font:14px/1.7 Consolas,"Courier New","Noto Sans JP",monospace;color-scheme:dark}body{min-height:100vh;display:grid;place-items:center;padding:24px} .vm-screen{width:min(100%,720px);border:1px solid #f00;background:#000}header,footer{padding:14px 22px;font-size:11px;letter-spacing:.08em;color:#ff3333}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f00}footer{border-top:1px solid #f00} .vm-content{padding:32px 24px}.vm-content svg,.vm-kind,h1{color:#f00}.vm-kind{font-size:12px;letter-spacing:.15em;margin:16px 0 4px}h1{font-size:clamp(24px,5vw,38px);margin:0 0 20px;font-weight:500}.vm-message{overflow-wrap:anywhere}dl{border:1px solid #f00;padding:14px 16px;margin:24px 0;display:grid;gap:4px}dt{color:#ff4444;font-size:11px;letter-spacing:.09em}dd{margin:0 0 12px;overflow-wrap:anywhere}dd:last-child{margin:0}.vm-note{color:#aaa}a{display:inline-block;color:#ff4444;border:1px solid #f00;padding:7px 12px;text-decoration:none;margin:5px 5px 0 0}a:hover,a:focus-visible{color:#000;background:#ff4444;outline:2px solid #ff9999;outline-offset:3px}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

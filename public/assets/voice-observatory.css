@@ -1,0 +1,197 @@
+
+/* VOICE OBSERVATORY — TRANSPARENT UI V1 */
+
+:root {
+    --vo-border: rgba(169, 185, 209, 0.42);
+    --vo-accent: #a096f8;
+    --vo-text: #e5e3ef;
+}
+
+/* メインコンテンツ */
+
+html body main,
+html body .container,
+html body .content,
+html body .wrapper {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* 項目ごとの透明パネル */
+
+html body main section,
+html body main fieldset,
+html body main .card,
+html body main .panel,
+html body main .profile-card,
+html body main .profile-header,
+html body main .profile-form,
+html body main .avatar-form,
+html body main .room-card,
+html body main .member-list,
+html body main .chat-log,
+html body main details {
+    background: transparent !important;
+    background-image: none !important;
+
+    border: 1px solid var(--vo-border);
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* 投稿と利用者一覧 */
+
+html body .chat-log article,
+html body .member-list li,
+html body .room-list article {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* ヘッダー・フッター */
+
+html body .site-header,
+html body footer {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+html body .site-header {
+    border-bottom: 1px solid var(--vo-border);
+}
+
+/* 入力フォーム */
+
+html body main input:not([type="color"])
+                    :not([type="checkbox"]) {
+    box-shadow: none;
+}
+
+html body main input[type="text"],
+html body main input[type="password"],
+html body main input[type="number"],
+html body main input[type="search"],
+html body main input[type="file"],
+html body main input:not([type]),
+html body main textarea,
+html body main select {
+    background: transparent !important;
+    background-image: none !important;
+    color: var(--vo-text);
+    border: 1px solid var(--vo-border);
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* 入力欄選択時 */
+
+html body main input:focus,
+html body main textarea:focus,
+html body main select:focus {
+    border-color: var(--vo-accent);
+    outline: 1px solid var(--vo-accent);
+    outline-offset: 1px;
+}
+
+/* 通常操作ボタン */
+
+html body main button:not(.admin-danger)
+                     :not(.vp-ui-danger) {
+    border-radius: 0 !important;
+}
+
+html body main button:not(.admin-danger):not(.vp-ui-danger),
+html body main .vp-ui-action:not(.vp-ui-danger),
+html body main input::file-selector-button {
+    background: transparent !important;
+    background-image: none !important;
+    color: var(--vo-text);
+    border: 1px solid var(--vo-border);
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+/* ボタンの控えめな発光 */
+
+html body main button:not(.admin-danger):not(.vp-ui-danger):hover,
+html body main .vp-ui-action:not(.vp-ui-danger):hover {
+    background: rgba(160, 150, 248, 0.12) !important;
+    border-color: var(--vo-accent);
+    color: #eeeaff;
+}
+
+/* 危険操作の配色は赤 */
+
+html body main .vp-ui-danger {
+    background: transparent !important;
+    color: #ff5050 !important;
+    border-color: #ff5050 !important;
+}
+
+/* ドロップダウンの可読性 */
+
+html body select option {
+    background: #080910;
+    color: #e5e3ef;
+}
+
+/* 見出し */
+
+html body main h1,
+html body main h2,
+html body main h3 {
+    font-weight: normal;
+    letter-spacing: 0.06em;
+}
+
+/* エラー表示を維持 */
+
+html body main .error,
+html body main .avatar-error {
+    color: #ff5050 !important;
+}
+
+html body main input.invalid,
+html body main .validation-invalid {
+    border-color: #ff5050 !important;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+    html body main section,
+    html body main .card,
+    html body main .panel {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    html body main input,
+    html body main textarea,
+    html body main select {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* 動きを減らす端末設定への対応 */
+
+@media (prefers-reduced-motion: reduce) {
+    html body main button,
+    html body main .vp-ui-action {
+        transition: none;
+    }
+}
+

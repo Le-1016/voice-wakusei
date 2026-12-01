@@ -1,0 +1,33 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+html body .site-header nav a.voice-header-link:any-link{color:#EEEEFA!important;font:inherit!important;letter-spacing:normal!important;position:relative;text-decoration:none!important;border:0!important;box-shadow:none!important;transition:color .25s ease;}
+html body .site-header nav a.voice-header-link:any-link:hover{color:#A096F8!important;}
+html body .site-header nav a.voice-header-link:any-link::after{content:""!important;display:block!important;position:absolute;left:0;bottom:0;width:100%;height:1px;background:#A096F8!important;transform:scaleX(0)!important;transform-origin:left;transition:transform .25s ease;}
+html body .site-header nav a.voice-header-link:any-link:hover::after{transform:scaleX(1)!important;}
+html[data-voice-admin] body .site-header nav a.voice-header-link:any-link,html[data-voice-admin] body .site-header nav a.voice-header-link:any-link:hover{color:#EEEEFA!important;}
+html[data-voice-admin] body .site-header nav a.voice-header-link:any-link::after{background:#FF0000!important;}
+@media(prefers-reduced-motion:reduce){.voice-header-link,.voice-header-link::after{transition:none!important;}}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

@@ -1,0 +1,27 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+html[data-voice-admin] #voice-evidence-panel{border:1px solid #ff0000;color:#fff;background:#000;padding:16px;min-width:0}html[data-voice-admin] #voice-evidence-panel h3{color:#ff0000;display:flex;align-items:center;gap:8px}html[data-voice-admin] #voice-evidence-panel label{display:block;margin:8px 0}html[data-voice-admin] #voice-evidence-panel input,html[data-voice-admin] #voice-evidence-panel select{display:block;width:100%;max-width:100%;border:1px solid #ff0000;background:#000;color:#fff;padding:8px}html[data-voice-admin] #voice-evidence-panel .ve-result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;border:1px solid #ff0000;padding:12px;color:#fff;background:#000}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

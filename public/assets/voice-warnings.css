@@ -1,0 +1,193 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+* { box-sizing: border-box; }
+
+:root {
+    color-scheme: dark;
+    --warning: #a096f8;
+}
+
+.vw-level-1 { --warning: #a096f8; }
+.vw-level-2 { --warning: #ffd43b; }
+.vw-level-3 { --warning: #ff3030; }
+
+.vw-page, .vw-admin {
+    margin: 0;
+    background: #08080e;
+    color: #eeeeff;
+    font-family: system-ui, sans-serif;
+    line-height: 1.8;
+}
+
+.vw-screen {
+    width: min(760px, 100%);
+    min-height: 100vh;
+    margin: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.vw-screen header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--warning);
+    padding-bottom: 16px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--warning);
+}
+
+.vw-content {
+    margin: auto 0;
+    padding: 36px 0;
+    text-align: center;
+}
+
+.vw-icon {
+    width: 84px;
+    height: 84px;
+    color: var(--warning);
+}
+
+.vw-english {
+    color: var(--warning);
+    letter-spacing: 5px;
+}
+
+.vw-content h1 {
+    color: var(--warning);
+    font-size: clamp(32px, 7vw, 52px);
+    margin: 10px 0 22px;
+    font-weight: 500;
+    letter-spacing: 6px;
+}
+
+.vw-content dl, .vw-reason {
+    text-align: left;
+    border: 1px solid var(--warning);
+    padding: 20px;
+    background: #101019;
+    overflow-wrap: anywhere;
+}
+
+.vw-content dt {
+    font-size: 12px;
+    color: #aaaaaa;
+}
+
+.vw-content dd {
+    margin: 0 0 14px;
+    color: var(--warning);
+}
+
+.vw-reason h2 {
+    font-size: 14px;
+    color: var(--warning);
+}
+
+.vw-check {
+    display: block;
+    margin: 25px 0 15px;
+}
+
+.vw-page button, .vw-admin button {
+    font: inherit;
+    color: var(--warning);
+    background: transparent;
+    border: 1px solid var(--warning);
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.vw-page button { width: 100%; }
+
+.vw-page button:hover, .vw-admin button:hover {
+    color: #08080e;
+    background: var(--warning);
+}
+
+.vw-page .vw-logout {
+    margin-top: 12px;
+    border-color: #444455;
+    color: #bbbbcc;
+}
+
+.vw-screen footer {
+    text-align: center;
+    color: #777788;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-top: 1px solid #333344;
+    padding-top: 18px;
+}
+
+.vw-admin main {
+    width: min(900px,100%);
+    margin: auto;
+    padding: 24px;
+}
+
+.vw-admin a, .vw-colored {
+    color: var(--warning);
+}
+
+.vw-card {
+    border: 1px solid var(--warning);
+    background: #101019;
+    padding: 20px;
+    margin: 16px 0;
+    overflow-wrap: anywhere;
+}
+
+.vw-admin label {
+    display: block;
+    margin: 12px 0;
+}
+
+.vw-choice {
+    border: 1px solid var(--warning);
+    color: var(--warning);
+    padding: 12px;
+}
+
+.vw-admin textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #08080e;
+    color: #eeeeff;
+    border: 1px solid #666677;
+    font: inherit;
+}
+
+.vw-error { color: #ff3030; }
+input[type=checkbox], input[type=radio] {
+    accent-color: var(--warning);
+}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

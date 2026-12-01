@@ -1,0 +1,45 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+/* VOICE_GENERAL_UI_V1: independent of voice RTC and admin styles */
+.vp-ui-icon{display:inline-block;vertical-align:middle;flex:none;width:1.12em;height:1.12em;margin-inline-end:.38em;pointer-events:none;}
+.vp-ui-action,.vp-ui-heading,.vp-ui-field{display:inline-flex;align-items:center;gap:.15em;}
+.vp-ui-heading{flex-wrap:wrap;}
+.vp-ui-field{margin-bottom:.25em;}
+main .vp-ui-action{justify-content:center;min-height:44px;box-sizing:border-box;border-radius:0;}
+main .vp-ui-danger{background:transparent;color:#ff5555;border:1px solid #ff5555;}
+main .vp-ui-danger:hover{background:#35171d;color:#fff;}
+main .vp-ui-composer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;}
+main .vp-ui-composer textarea{min-height:52px;height:64px;max-height:180px;resize:vertical;min-width:0;width:100%;margin:0;box-sizing:border-box;}
+main .vp-ui-composer .vp-ui-send{height:52px;min-width:64px;margin:0;white-space:nowrap;padding:8px 12px;}
+main .room-title a,main .room-toolbar a,main .room-item a,main .report-link{overflow-wrap:anywhere;}
+main .room-item .vp-ui-icon,main .room-title h1 .vp-ui-icon{color:#A096F8;}
+main .profile-form select[name=presence]{display:block;width:100%;max-width:320px;min-height:44px;padding:8px 12px;background:#191B33;color:#EEEEFA;border:1px solid #343650;font:inherit;}
+main .profile-form .vp-ui-field{color:#EEEEFA;}
+main .profile-form textarea[name=bio]{min-height:90px;resize:vertical;}
+main .profile-form input[type=color]{cursor:pointer;min-height:44px;}
+main .profile-close .vp-ui-icon{margin:0;}
+@media(max-width:600px){main .vp-ui-composer .vp-ui-send{min-width:48px;padding:8px;}main .vp-ui-composer .vp-ui-send span{font-size:.82rem;}main .room-title{flex-wrap:wrap;}main .vp-ui-action{max-width:100%;}}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

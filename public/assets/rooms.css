@@ -1,0 +1,462 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+.current-link {
+    color: #a096f8;
+}
+
+.current-link::after {
+    transform: scaleX(1);
+}
+
+.room-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.room-title h1 {
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.room-heading {
+    margin: 30px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #a096f8;
+}
+
+.room-list {
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.room-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.room-item:last-child {
+    border-bottom: none;
+}
+
+.room-item > span {
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.room-item:hover {
+    background: var(--surface);
+}
+
+.room-owner {
+    display: block;
+    margin-top: 4px;
+}
+
+.room-search {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.room-search input {
+    margin: 0;
+    min-width: 0;
+}
+
+.room-search button {
+    white-space: nowrap;
+}
+
+.empty-room {
+    padding: 10px 20px;
+    color: var(--muted);
+}
+
+.room-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.room-toolbar form {
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.member-list {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 15px;
+}
+
+summary {
+    cursor: pointer;
+}
+
+summary:hover {
+    color: #a096f8;
+}
+
+.chat-log {
+    min-height: 300px;
+    max-height: 550px;
+    overflow-y: auto;
+}
+
+.system-message {
+    color: #a7a9c3;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .room-item {
+        padding: 12px;
+    }
+
+    .room-title {
+        flex-wrap: wrap;
+    }
+
+    .room-title h1 {
+        font-size: 24px;
+    }
+}
+
+/* Room creation page */
+
+.room-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+a.create-button {
+    background: #8074d8;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 0;
+    white-space: nowrap;
+}
+
+a.create-button:hover {
+    background: #a096f8;
+    color: #ffffff;
+}
+
+a.create-button::after {
+    display: none;
+}
+
+#create-room {
+    border-radius: 0;
+}
+
+#create-room input {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .room-actions {
+        gap: 12px;
+    }
+}
+
+/* Cancel button */
+
+.create-toolbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+a.cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 32px;
+    line-height: 1;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    padding: 0;
+    transition: color 0.25s ease;
+}
+
+a.cancel-button:hover,
+a.cancel-button:focus-visible {
+    color: #a096f8;
+}
+
+a.cancel-button::after {
+    display: none;
+}
+
+a.create-button {
+    display: inline-block;
+    background: #8074d8;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 0;
+}
+
+a.create-button:hover {
+    background: #a096f8;
+    color: #ffffff;
+}
+
+a.create-button::after {
+    display: none;
+}
+
+.create-toolbar {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+}
+
+a.cancel-button {
+    color: #ffffff;
+    font-size: 32px;
+    line-height: 1;
+    padding: 8px;
+}
+
+a.cancel-button:hover {
+    color: #a096f8;
+}
+
+a.cancel-button::after {
+    display: none;
+}
+
+#create-room {
+    border-radius: 0;
+}
+
+#create-room input {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Async chat UI */
+
+.chat-send-notice {
+    margin-left: 16px;
+    color: #ff0000;
+    font-size: 13px;
+}
+
+.chat-send-notice:empty {
+    display: none;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.chat-log {
+    overflow-anchor: none;
+}
+
+
+/* Private Room UI */
+
+#create-room select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    background: #191B33;
+    color: #EEEEFA;
+    border: 1px solid #343650;
+    border-radius: 0;
+    font: inherit;
+    color-scheme: dark;
+}
+
+#create-room select:focus {
+    outline: none;
+    border-color: #A096F8;
+}
+
+.room-lock {
+    font-size: .9em;
+    margin-right: 5px;
+    color: #A096F8;
+}
+
+.room-password-note {
+    font-size: 13px;
+    color: #A7A9C3;
+}
+
+/* End Private Room UI */
+
+
+/* Room Lock Toggle */
+
+#room-password-field[hidden] {
+    display: none !important;
+}
+
+#create-room:has(
+    #room-lock-type option[value="public"]:checked
+) #room-password-field {
+    display: none !important;
+}
+
+#room-password-field {
+    margin-bottom: 16px;
+}
+
+/* End Room Lock Toggle */
+
+
+/* Profile View UI */
+
+.profile-view-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid #343650;
+}
+
+.profile-view-header h2 {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.profile-view-id {
+    color: #A096F8;
+    font-size: 13px;
+}
+
+.profile-view-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #343650;
+}
+
+.profile-view-section h3 {
+    color: #A096F8;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.profile-view-section p {
+    color: #EEEEFA;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.presence-online {
+    color: #4ADE80;
+    font-size: 13px;
+}
+
+.presence-away {
+    color: #EAB308;
+    font-size: 13px;
+}
+
+a.profile-link {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a.profile-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* End Profile View UI */
+
+
+/* Profile Close Button */
+
+.profile-view-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+a.profile-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #A096F8;
+    font-size: 30px;
+    line-height: 1;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+}
+
+a.profile-close:hover {
+    color: #BEB8FC;
+    text-decoration: none;
+}
+
+/* End Profile Close Button */
+
+
+/* System Message Cyber ID */
+
+.system-message .code-cyber {
+    display: inline-block;
+    font-family: "Orbitron", "Consolas", monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: .95em;
+    letter-spacing: .12em;
+    color: #A096F8;
+    margin-left: .4em;
+    text-shadow: 0 0 6px rgba(160,150,248,.4);
+}
+
+/* End System Message Cyber ID */
+
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}

@@ -1,0 +1,33 @@
+@import url("/assets/voice-mincho-web-7722dcabb221.css");
+html[data-voice-admin] .vap-pages{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;}
+html[data-voice-admin] .vap-pages a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:40px;padding:4px 8px;border:1px solid #b22222;color:#ff3333;text-decoration:none;}
+html[data-voice-admin] .vap-pages a[aria-current=page]{outline:2px solid #ff3333;outline-offset:2px;font-weight:bold;}
+html[data-voice-admin] .vap-profile{margin-top:12px;overflow-wrap:anywhere;}
+html[data-voice-admin] .vap-avatar{width:64px;height:64px;object-fit:cover;}
+html[data-voice-admin] .vap-profile dt{color:#aaa;margin-top:8px;}
+html[data-voice-admin] .vap-profile dd{margin:4px 0 8px;white-space:pre-wrap;}
+
+
+/* VOICE_GLOBAL_MINCHO_V1 */
+
+
+
+
+
+html, body,
+header, footer, main, section, article,
+nav, div, span, p, a, label,
+h1, h2, h3, h4, h5, h6,
+small, strong, b, em,
+ul, ol, li, dl, dt, dd,
+table, th, td, blockquote,
+details, summary,
+button, input, textarea, select, option,
+pre, code {
+    font-family: 'Voice Mincho', serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Voice Mincho', serif !important;
+}
