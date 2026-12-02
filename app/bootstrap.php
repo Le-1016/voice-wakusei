@@ -67,6 +67,12 @@ CREATE TABLE IF NOT EXISTS room_members (
         ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS room_join_attempts (
+    uid INTEGER NOT NULL,
+    ts INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS room_join_attempts_uid ON room_join_attempts(uid);
+CREATE INDEX IF NOT EXISTS room_join_attempts_ts ON room_join_attempts(ts);
 CREATE TABLE IF NOT EXISTS room_messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     room_id INTEGER NOT NULL,

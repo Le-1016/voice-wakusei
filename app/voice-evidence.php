@@ -54,7 +54,7 @@ function veInit(PDO $db): void {
         try{$f=fopen(veKeyPath(),'xb');if(!$f)throw new RuntimeException('Key creation failed');try{if(fwrite($f,random_bytes(32))!==32||!fflush($f))throw new RuntimeException('Key write failed');}finally{fclose($f);}}finally{umask($mask);}
     }
     $test=veSeal(['test'=>'ok']);if(veOpen($test)!==['test'=>'ok'])throw new RuntimeException('Crypto self-test failed');
-    veMigrateReportEvidence($db);
+    veUpgradeStorage($db);
 }
 function veDevice(): ?string {
     static $done=false,$id=null;
@@ -110,11 +110,16 @@ function vePostHook(PDO $db,array $ctx): void {
     $uid=(int)$ctx['uid'];$device=$db->quote($ctx['device']);
     $db->exec("CREATE TEMP TRIGGER IF NOT EXISTS ve_post_capture AFTER INSERT ON main.room_messages WHEN NEW.uid=$uid AND NEW.kind='message' BEGIN INSERT INTO ve_posts(message_id,uid,device,ts) VALUES(NEW.id,NEW.uid,$device,NEW.ts); END");
 }
-function veMigrateReportEvidence(PDO $db): void {
+function veUpgradeStorage(PDO $db): void {
     // Old SQLite pages, WAL files and backups need their own retention and disposal policy.
     $db->exec('PRAGMA secure_delete=ON');
     $db->exec('BEGIN IMMEDIATE');
     try {
+        // Keep the SQL compatible with existing databases; IP collection stays disabled.
+        $observations = $db->query('PRAGMA table_info(ve_observations)')->fetchAll(PDO::FETCH_ASSOC);
+        if (!in_array('ip', array_column($observations, 'name'), true)) {
+            $db->exec('ALTER TABLE ve_observations ADD COLUMN ip TEXT');
+        }
         $legacy = $db->prepare('SELECT r.id, r.target_id, r.created, r.evidence, v.sealed
             FROM reports r LEFT JOIN ve_evidence v ON v.report_id=r.id
             WHERE r.evidence IS NOT NULL ORDER BY r.id LIMIT 100');

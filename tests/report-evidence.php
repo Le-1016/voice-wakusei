@@ -34,6 +34,8 @@ try {
 
     veInit($db);
     veInit($db);
+    $db->exec("INSERT INTO ve_observations(uid,device,ts,client,ip) VALUES(1,'fixture',1,'fixture',NULL)");
+    verify($db->query('SELECT ip FROM ve_observations')->fetchColumn() === null, 'IP collection must remain disabled');
     verify((int)$db->query('SELECT COUNT(*) FROM reports WHERE evidence IS NOT NULL')->fetchColumn() === 0, 'Legacy plaintext remains');
     verify((int)$db->query('SELECT COUNT(*) FROM ve_evidence')->fetchColumn() === 101, 'Legacy rows lost or duplicated');
     $sealed = $db->query('SELECT sealed FROM ve_evidence WHERE report_id=1')->fetchColumn();

@@ -20,6 +20,9 @@ function vaInit(PDO $db): void {
         if(!chmod(vaPath(),0600))throw new RuntimeException('DB permissions');
         $a->exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL');
         $a->exec("CREATE TABLE IF NOT EXISTS va_events(minute INTEGER NOT NULL,uid INTEGER NOT NULL,reason TEXT NOT NULL,hits INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(minute,uid,reason)); CREATE TABLE IF NOT EXISTS va_meta(k TEXT PRIMARY KEY,v INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS va_join_window(uid INTEGER NOT NULL,ts INTEGER NOT NULL);
+            CREATE INDEX IF NOT EXISTS va_join_window_uid ON va_join_window(uid);
+            CREATE INDEX IF NOT EXISTS va_join_window_ts ON va_join_window(ts);
             CREATE TABLE IF NOT EXISTS va_v3_window(kind TEXT NOT NULL,subject TEXT NOT NULL,expires INTEGER NOT NULL);
             CREATE INDEX IF NOT EXISTS va_v3_window_expires ON va_v3_window(expires);
             CREATE INDEX IF NOT EXISTS va_v3_window_subject ON va_v3_window(kind,subject,expires);");

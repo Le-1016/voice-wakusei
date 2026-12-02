@@ -114,35 +114,9 @@ $q->execute([time()-300]);
 
 if($_SERVER['REQUEST_METHOD']==='POST'){
 
-    if(!hash_equals(
-        $_SESSION['csrf'],
-        (string)($_POST['csrf']??'')
-    )){
+    $csrf = $_POST['csrf'] ?? null;
+    if (!is_string($csrf) || !hash_equals($_SESSION['csrf'], $csrf)) {
         http_response_code(403);
-        /* VOICE_CSRF_DEBUG_V1 */
-        error_log('VOICE_CSRF_DEBUG '.json_encode([
-            'content_type' => substr(
-                $_SERVER['CONTENT_TYPE'] ?? '', 0, 150
-            ),
-            'content_length' => (int)(
-                $_SERVER['CONTENT_LENGTH'] ?? 0
-            ),
-            'post_fields_count' => count($_POST),
-            'expected_fields' => array_values(array_intersect(
-                ['csrf','action','room_id','body','async'],
-                array_keys($_POST)
-            )),
-            'cookie_present' => isset(
-                $_COOKIE[session_name()]
-            ),
-            'csrf_present' => isset($_POST['csrf']),
-            'csrf_length' => is_string($_POST['csrf'] ?? null)
-                ? strlen($_POST['csrf']) : 0,
-            'session_csrf_present' => isset($_SESSION['csrf']),
-            'session_csrf_length' =>
-                is_string($_SESSION['csrf'] ?? null)
-                ? strlen($_SESSION['csrf']) : 0
-        ], JSON_INVALID_UTF8_SUBSTITUTE));
         exit('Invalid CSRF token');
     }
 

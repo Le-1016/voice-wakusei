@@ -20,6 +20,8 @@ $admins=$db->query(
 )->fetchAll(PDO::FETCH_ASSOC);
 
 if(count($admins)!==1
+    || (int)$admins[0]['id']!==0
+    || $admins[0]['public_id']===null
     || (int)$admins[0]['public_id']!==0
     || $admins[0]['role']!=='admin'){
     exit("最高管理者を特定できません。\n");

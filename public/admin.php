@@ -84,7 +84,7 @@ if(($_SESSION['uid']??null)!==0){
     exit('Not Found');
 }
 
-$q=$db->query('SELECT id,nickname FROM users WHERE id=0');
+$q=$db->query("SELECT id,nickname FROM users WHERE id=0 AND public_id=0 AND role='admin'");
 $admin=$q->fetch(PDO::FETCH_ASSOC);
 
 if(!$admin){
