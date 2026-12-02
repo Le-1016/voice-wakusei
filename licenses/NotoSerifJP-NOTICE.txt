@@ -1,0 +1,14 @@
+Noto Serif JP variable web fonts
+
+The 124 WOFF2 files in public/assets/fonts/mincho-web-7722dcabb221
+match the files in @fontsource-variable/noto-serif-jp 5.3.1 (Fontsource
+metadata identifies the Google Fonts version as v34).
+
+Package: https://www.npmjs.com/package/@fontsource-variable/noto-serif-jp/v/5.3.1
+Upstream: https://github.com/google/fonts/tree/main/ofl/notoserifjp
+
+Copyright 2012 Google Inc. All Rights Reserved.
+
+The WOFF2 files are distributed under the SIL Open Font License 1.1.
+See NotoSerifJP-LICENSE.txt in this directory. The Voice Mincho name
+is used only in the local CSS; the WOFF2 files are unmodified.

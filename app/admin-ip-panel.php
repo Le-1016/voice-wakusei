@@ -1,16 +1,33 @@
 <?php
 
 function adminIpStore(): PDO {
+    $data=getenv('VOICE_DATA_DIR') ?: '/var/lib/kurenai';
     $old=umask(0077);
 
     try {
         $db=new PDO(
-            'sqlite:/var/lib/kurenai/access.sqlite',
+            'sqlite:'.$data.'/access.sqlite',
             null,null,
             [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]
         );
 
         $db->exec('PRAGMA busy_timeout=5000');
+        $db->exec(<<<'SQL'
+CREATE TABLE IF NOT EXISTS ip_bans (
+    ip TEXT PRIMARY KEY NOT NULL,
+    reason TEXT NOT NULL,
+    admin_id INTEGER NOT NULL,
+    created INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ip_security_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    admin_id INTEGER NOT NULL,
+    ip TEXT NOT NULL,
+    action TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    created INTEGER NOT NULL
+);
+SQL);
         return $db;
 
     } finally {
@@ -176,7 +193,7 @@ function adminIpPost(PDO $db): void {
         if($ex instanceof DomainException){
             $_SESSION['moderation_error']=$ex->getMessage();
         }else{
-            error_log($ex->getMessage());
+            error_log('VOICE IP list write failed: '.get_class($ex));
             $_SESSION['moderation_error']='処理に失敗しました。';
         }
     }

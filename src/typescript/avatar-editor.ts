@@ -169,6 +169,10 @@
 
         const ticket = ++loading;
         prepared = false;
+        image?.close();
+        image = null;
+        pointers.clear();
+        save.disabled = false;
         notice.textContent = "";
 
         if (file.size > 15 * 1024 * 1024) {
@@ -190,7 +194,6 @@
                 throw new Error("画像の解像度が大きすぎます。");
             }
 
-            image?.close();
             image = bitmap;
 
             reset();
@@ -342,6 +345,7 @@
 
         input!.value = "";
         prepared = false;
+        save.disabled = false;
 
         dialog!.close();
     }
@@ -372,6 +376,7 @@
     save.addEventListener("click", () => {
         if (!image) return;
 
+        const ticket = loading;
         save.disabled = true;
 
         const output = document.createElement("canvas");
@@ -394,6 +399,7 @@
         drawImage(out);
 
         output.toBlob(blob => {
+            if (ticket !== loading) return;
             save.disabled = false;
 
             if (!blob || !dialog.open) return;

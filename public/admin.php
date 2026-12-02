@@ -299,7 +299,14 @@ date_default_timezone_set('Asia/Tokyo');
 <?php /* VOICE_WAF_STATUS_V1 */ $voiceWafView="ban"; require __DIR__."/../app/templates/admin-waf-status.php"; unset($voiceWafView); ?>
 
 <div id="ip">
-    <?php adminIpPanel(); ?>
+    <?php
+    try {
+        adminIpPanel();
+    } catch (PDOException $error) {
+        error_log('VOICE adminIpPanel unavailable');
+        echo '<p>IPリストを表示できません。</p>';
+    }
+    ?>
 </div>
 
 <?php elseif($label==='セキュリティログ'): ?>
@@ -316,7 +323,14 @@ date_default_timezone_set('Asia/Tokyo');
 </article>
 <?php endforeach; ?>
 
-<?php adminIpLogs(); ?>
+<?php
+    try {
+        adminIpLogs();
+    } catch (PDOException $error) {
+        error_log('VOICE adminIpLogs unavailable');
+        echo '<p>IP操作ログを表示できません。</p>';
+    }
+    ?>
 
 <?php elseif($label==='VPN・Proxy・Tor監視'): ?>
 
